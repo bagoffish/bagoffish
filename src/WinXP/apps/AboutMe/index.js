@@ -298,6 +298,7 @@ function AboutMe({ onClose }) {
                 </a>
                 <a href="https://rateyourmusic.com/~bagoffish" target="_blank" rel="noopener noreferrer">
                   Rate Your Music
+                </a>
               </div>
             </section>
           </div>
