@@ -290,19 +290,14 @@ function AboutMe({ onClose }) {
                 <a href="https://discord.com/users/286071200592035841" target="_blank" rel="noopener noreferrer">
                   Discord
                 </a>
+                <a href="https://bagoffish.bandcamp.com" target="_blank" rel="noopener noreferrer">
+                  Bandcamp
+                </a>
                 <a href="https://soundcloud.com/coral" target="_blank" rel="noopener noreferrer">
                   SoundCloud
                 </a>
                 <a href="https://rateyourmusic.com/~bagoffish" target="_blank" rel="noopener noreferrer">
                   Rate Your Music
-                </a>
-                <a href="https://open.spotify.com/artist/567cGc3PvmxiZFQCwjcaRq" target="_blank" rel="noopener noreferrer">
-                  Music Project - Spotify
-                </a>
-                <a href="https://bagoffish.bandcamp.com" target="_blank" rel="noopener noreferrer">
-                  Music Project - Bandcamp
-                </a>
-                <a href="mailto:fossils@gmail.com">Email - fossils@gmail.com</a>
               </div>
             </section>
           </div>
