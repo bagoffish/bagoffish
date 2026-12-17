@@ -49,8 +49,8 @@ function target(pose, t, dir, tiltIn) {
     case "swordequip": return P({ rZ: 1.2, rX: -0.55, lZ: -0.35 });
     case "gearhold": return P({ rZ: 1.2 + Math.sin(t * 2) * .04, rX: -0.55, lZ: -0.35 });
     case "bodyswap": return P({ rZ: 1.2 + Math.sin(t * 2) * .04, rX: -0.55, lZ: -0.35 });
-    // Climbing holds the grapple gun like the gear-hold pose; only the legs climb.
-    case "climbing": { const a = Math.sin(t * 7); return P({ rZ: 1.2, rX: -0.55, lZ: -0.35, rL: -a * .4, lL: a * .4, bob: Math.abs(a) * .08 }); }
+    // Fallback for the imported climbing clip: arms and legs both climb, gun still in hand.
+    case "climbing": { const a = Math.sin(t * 7); return P({ rZ: 1.9 + a * .25, lZ: -(1.9 - a * .25), rX: -0.6 + a * .2, lX: -0.6 - a * .2, rL: -a * .4, lL: a * .4, bob: Math.abs(a) * .08 }); }
     case "grapple": { const a = Math.sin(t * 8); return P({ rZ: 1.35 + a * .12, rX: -0.5, lZ: -0.45, bob: Math.abs(a) * .04 }); }
     default:       return P({ rZ: .1 + Math.sin(t * 2) * .03, lZ: -.1 - Math.sin(t * 2) * .03, bob: Math.sin(t * 2) * .03 });
   }
@@ -606,7 +606,7 @@ export default function CoyAvatar3D({ size = 92, pose = "idle", dir = 1, vx = 0,
       readAnimationFile(BASE + "coy-tools-animations.json?v=1")
     ]).then(([baseData, toolData]) => {
       animations = { ...(baseData?.animations || {}), ...(toolData?.animations || {}) };
-      // Gear hold and climbing are held poses, regardless of the sequence's Loop flag.
+      // Gear hold and climbing always repeat, regardless of the sequence's Loop flag.
       for (const name of ["gearhold", "climbing"]) {
         if (animations[name]) animations[name] = { ...animations[name], loop: true };
       }
@@ -794,11 +794,11 @@ export default function CoyAvatar3D({ size = 92, pose = "idle", dir = 1, vx = 0,
         av.torso.rotation.x = pose.torsoLean; av.torso.rotation.y = pose.torsoTurn;
         av.body.scale.set(1 + pose.sq, 1 - pose.sq, 1 + pose.sq);
       }
-      // While climbing a wall with the grapple, and after letting go of the rope, he keeps holding
-      // the grapple gun: both arms take the gear-hold pose instead of swinging with the climb or
-      // fall clip. The legs and body keep their animation.
+      // After letting go of the rope he keeps holding the grapple gun out: both arms take the
+      // gear-hold pose instead of swinging with the fall clip. The legs and body keep their
+      // animation. Climbing is not overridden, so the climbing clip drives his whole body.
       const gripFall = L.pose === "fall" && Boolean(L.grapple && L.grapple.gripFall);
-      if (gripFall || L.pose === "climbing") {
+      if (gripFall) {
         const holdClip = animations.gearhold;
         const holdFrames = holdClip?.frames;
         const holdDuration = holdFrames?.length
