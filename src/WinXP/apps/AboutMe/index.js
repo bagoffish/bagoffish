@@ -287,17 +287,11 @@ function AboutMe({ onClose }) {
                 <a href="https://www.last.fm/user/drum" target="_blank" rel="noopener noreferrer">
                   Last.fm
                 </a>
-                <a href="https://discord.com/users/286071200592035841" target="_blank" rel="noopener noreferrer">
-                  Discord
-                </a>
                 <a href="https://bagoffish.bandcamp.com" target="_blank" rel="noopener noreferrer">
                   Bandcamp
                 </a>
                 <a href="https://soundcloud.com/coral" target="_blank" rel="noopener noreferrer">
                   SoundCloud
-                </a>
-                <a href="https://rateyourmusic.com/~bagoffish" target="_blank" rel="noopener noreferrer">
-                  Rate Your Music
                 </a>
               </div>
             </section>
